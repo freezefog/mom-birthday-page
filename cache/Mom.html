@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妈妈生日快乐</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff5f5',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #f0e6ff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating-heart {
+            position: fixed;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .comment-item {
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .glow {
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f43f5e;
+            opacity: 0;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50">
+    <!-- Confetti container -->
+    <div id="confetti-container"></div>
+
+    <!-- Header -->
+    <header class="py-4 px-4 md:px-8 bg-white/80 backdrop-blur-sm border-b border-pink-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 flex items-center justify-center">
+                    <span class="text-white text-lg">❤️</span>
+                </div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-rose-700">
+                    妈妈生日快乐
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <span class="text-gray-600">5.0</span>
+                <button onclick="openGitHubConfig()" class="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-full text-gray-700 flex items-center space-x-1">
+                    <i class="fas fa-cog"></i>
+                    <span>GitHub配置</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-12 px-4 md:px-8 bg-gradient-to-r from-pink-50 to-rose-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block mb-6 animate-bounce-slow">
+                <div class="bg-gradient-to-r from-yellow-300 to-amber-400 p-4 rounded-2xl shadow-lg inline-block">
+                    <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center mx-auto">
+                        <span class="text-3xl">🎂</span>
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-rose-800">
+                妈妈，生日快乐！
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
+                感谢您用爱和温暖填满我们的生活，今天是属于您的特别日子
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button id="celebrate-btn" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-rose-600 text-white rounded-full font-medium flex items-center space-x-2 hover:opacity-90 transition-opacity shadow-lg">
+                    <i class="fas fa-heart mr-2"></i>
+                    <span>送上祝福</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="py-12 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">妈妈的精彩瞬间</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-pink-500 to-rose-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Photo 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-pink-50 hover:shadow-xl transition-shadow">
+                    <div class="relative pb-[133%]">
+                        <img src="https://test.fukit.cn/autoupload/f/MVhIS_mDg-Vl_A4f3S__Q9iO_OyvX7mIgxFBfDMDErs/20251225/Tne1/532X627/image.png/webp"
+                             alt="在花园里闻花香"
+                             class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                            <p class="text-white font-medium">绿色小清新</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-pink-50 hover:shadow-xl transition-shadow">
+                    <div class="relative pb-[133%]">
+                        <img src="https://test.fukit.cn/autoupload/f/MVhIS_mDg-Vl_A4f3S__Q9iO_OyvX7mIgxFBfDMDErs/20251225/1VLd/575X587/image.png/webp"
+                             alt="龙虎山前的开心时刻"
+                             class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                            <p class="text-white font-medium">龙虎山前的开心时刻</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-pink-50 hover:shadow-xl transition-shadow">
+                    <div class="relative pb-[133%]">
+                        <img src="https://test.fukit.cn/autoupload/f/MVhIS_mDg-Vl_A4f3S__Q9iO_OyvX7mIgxFBfDMDErs/20251225/shKS/462X555/image.png/webp"
+                             alt="家里的温馨时光"
+                             class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                            <p class="text-white font-medium">女王驾到</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-pink-50 hover:shadow-xl transition-shadow">
+                    <div class="relative pb-[133%]">
+                        <img src="https://test.fukit.cn/autoupload/f/MVhIS_mDg-Vl_A4f3S__Q9iO_OyvX7mIgxFBfDMDErs/20251225/BNTl/604X884/image.png/webp"
+                             alt="穿上民族服装跳舞"
+                             class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                            <p class="text-white font-medium">穿上民族服装跳舞</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-pink-50 hover:shadow-xl transition-shadow">
+                    <div class="relative pb-[133%]">
+                        <img src="https://test.fukit.cn/autoupload/f/MVhIS_mDg-Vl_A4f3S__Q9iO_OyvX7mIgxFBfDMDErs/20251225/vUB7/462X526/image.png/webp"
+                             alt="森林里的冒险"
+                             class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                            <p class="text-white font-medium">森林里的冒险</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder for balance -->
+                <div class="bg-gradient-to-br from-amber-100 to-pink-200 rounded-2xl flex items-center justify-center border border-dashed border-pink-300">
+                    <p class="text-gray-500 text-lg p-6 text-center">更多美好回忆<br>敬请期待...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment Section -->
+    <section class="py-16 px-4 md:px-8 bg-gradient-to-br from-amber-50 to-yellow-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">给妈妈的祝福</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    在这个特别的日子里，留下您的祝福，让妈妈感受到满满的爱
+                </p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mb-6 text-center">
+                请输入姓名和祝福内容
+            </div>
+
+            <!-- Comment Form -->
+            <div class="bg-white rounded-2xl p-6 mb-8 border border-pink-100 shadow-md">
+                <form id="comment-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="md:col-span-2">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+                                您的名字 *
+                            </label>
+                            <input
+                                id="name"
+                                type="text"
+                                placeholder="请输入您的姓名"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                                required
+                            >
+                        </div>
+                        <div class="md:col-span-3">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">
+                                祝福内容 *
+                            </label>
+                            <textarea
+                                id="message"
+                                placeholder="写下您的祝福..."
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-300 h-12 resize-none"
+                                required
+                            ></textarea>
+                        </div>
+                    </div>
+                    <button
+                        type="submit"
+                        id="submit-btn"
+                        class="w-full bg-gradient-to-r from-pink-500 to-rose-600 text-white py-3 rounded-xl font-medium flex items-center justify-center space-x-2 hover:opacity-90 transition-opacity shadow-lg"
+                    >
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        <span>发送祝福</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Comments List -->
+            <div id="comments-container" class="space-y-4">
+                <!-- Initial comments will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You Message -->
+    <div id="thank-you-message" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-pink-500 to-rose-600 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-2 hidden">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span>祝福已发送！感谢您的爱心</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 md:px-8 bg-gradient-to-r from-pink-600 to-rose-700 text-white text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-lg font-medium mb-2">祝妈妈生日快乐，幸福安康</p>
+            <p class="opacity-80 mb-4">感谢您用爱和温暖填满我们的生活</p>
+            <div class="flex justify-center space-x-2 mb-6">
+                <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <i class="fas fa-heart text-white"></i>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <i class="fas fa-heart text-white"></i>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <i class="fas fa-heart text-white"></i>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <i class="fas fa-heart text-white"></i>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <i class="fas fa-heart text-white"></i>
+                </div>
+            </div>
+            <p class="text-sm opacity-75">© 2025 妈妈生日特别页面 · 充满爱的祝福</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.body;
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤️';
+                heart.style.fontSize = `${Math.random() * 24 + 12}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(heart);
+
+                // Apply animation styles
+                heart.style.opacity = '0';
+                heart.style.animationName = 'float';
+                heart.style.animationTimingFunction = 'linear';
+                heart.style.animationIterationCount = 'infinite';
+                heart.style.zIndex = '-1';
+            }
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#f43f5e', '#8b5cf6', '#ec4899', '#10b981', '#f59e0b'];
+
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.width = `${Math.random() * 10 + 5}px`;
+                confetti.style.height = `${Math.random() * 10 + 5}px`;
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                confetti.style.animationName = 'confettiFall';
+                confetti.style.animationTimingFunction = 'linear';
+                confetti.style.animationIterationCount = '1';
+                container.appendChild(confetti);
+            }
+        }
+
+        // Format time for comments
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+
+            // Check if it's today
+            const isToday = date.getDate() === now.getDate() &&
+                           date.getMonth() === now.getMonth() &&
+                           date.getFullYear() === now.getFullYear();
+
+            if (isToday) {
+                return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+            } else {
+                return `${date.getMonth() + 1}月${date.getDate()}日`;
+            }
+        }
+
+        // Create comment HTML
+        function createCommentHTML(comment) {
+            return `
+                <div class="comment-item bg-white rounded-2xl p-6 border border-pink-100 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-400 to-rose-500 flex items-center justify-center text-white font-bold">
+                                ${comment.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">${comment.name}</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-500">${formatTime(comment.timestamp)}</span>
+                    </div>
+                    <p class="text-gray-700 italic">"${comment.message}"</p>
+                </div>
+            `;
+        }
+
+            // GitHub Gist configuration with default values
+            const GITHUB_CONFIG = {
+                GIST_ID: '', // 请在此处填入您的Gist ID
+                TOKEN: '',   // 请在此处填入您的GitHub Token
+                FILENAME: 'comments.json'
+            };
+
+            // 尝试从localStorage加载配置（覆盖默认值）
+            function loadGitHubConfig() {
+                const savedConfig = localStorage.getItem('githubConfig');
+                if (savedConfig) {
+                    const config = JSON.parse(savedConfig);
+                    GITHUB_CONFIG.GIST_ID = config.GIST_ID || GITHUB_CONFIG.GIST_ID;
+                    GITHUB_CONFIG.TOKEN = config.TOKEN || GITHUB_CONFIG.TOKEN;
+                }
+            }
+
+            // 初始化时加载配置
+            loadGitHubConfig();
+
+            // 自动尝试使用默认配置加载评论
+            async function autoLoadWithDefaultConfig() {
+                try {
+                    const comments = await loadCommentsFromGist();
+                    if (comments.length > 0) {
+                        console.log('使用默认配置成功加载评论');
+                        return true;
+                    }
+                } catch (error) {
+                    console.log('默认配置加载失败，将使用本地存储:', error);
+                }
+                return false;
+            }
+
+            // Initialize comments with GitHub Gist support
+            async function initComments() {
+                const commentsContainer = document.getElementById('comments-container');
+                let comments = [];
+
+                try {
+                    // Try to load from GitHub Gist first
+                    comments = await loadCommentsFromGist();
+                    if (comments.length > 0) {
+                        console.log('Loaded comments from GitHub Gist');
+                    } else {
+                        // Fallback to localStorage
+                        const savedComments = localStorage.getItem('birthdayComments');
+                        if (savedComments) {
+                            comments = JSON.parse(savedComments);
+                            console.log('Loaded comments from localStorage');
+                        } else {
+                            // Default comments
+                            comments = getDefaultComments();
+                            console.log('Using default comments');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading comments:', error);
+                    // Fallback to localStorage
+                    const savedComments = localStorage.getItem('birthdayComments');
+                    if (savedComments) {
+                        comments = JSON.parse(savedComments);
+                    } else {
+                        comments = getDefaultComments();
+                    }
+                }
+
+                // Display all comments
+                comments.forEach(comment => {
+                    commentsContainer.innerHTML += createCommentHTML(comment);
+                });
+
+                return comments;
+            }
+
+            function getDefaultComments() {
+                return [
+
+                ];
+            }
+
+            // GitHub Gist API functions
+            async function loadCommentsFromGist() {
+                if (!GITHUB_CONFIG.GIST_ID) {
+                    throw new Error('GitHub Gist not configured');
+                }
+
+                const url = `https://api.github.com/gists/${GITHUB_CONFIG.GIST_ID}`;
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': GITHUB_CONFIG.TOKEN ? `token ${GITHUB_CONFIG.TOKEN}` : '',
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`GitHub API error: ${response.status}`);
+                }
+
+                const gist = await response.json();
+                const file = gist.files[GITHUB_CONFIG.FILENAME];
+
+                if (file) {
+                    return JSON.parse(file.content);
+                }
+
+                return [];
+            }
+
+            async function saveCommentsToGist(comments) {
+                if (!GITHUB_CONFIG.GIST_ID || !GITHUB_CONFIG.TOKEN) {
+                    throw new Error('GitHub configuration incomplete');
+                }
+
+                const url = `https://api.github.com/gists/${GITHUB_CONFIG.GIST_ID}`;
+                const response = await fetch(url, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `token ${GITHUB_CONFIG.TOKEN}`,
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/vnd.github.v3+json'
+                    },
+                    body: JSON.stringify({
+                        files: {
+                            [GITHUB_CONFIG.FILENAME]: {
+                                content: JSON.stringify(comments, null, 2)
+                            }
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`GitHub API error: ${response.status}`);
+                }
+
+                return await response.json();
+            }
+
+            // Save comments to localStorage and GitHub Gist
+            async function saveAndSyncComments(comments) {
+                // Save to localStorage for immediate access
+                localStorage.setItem('birthdayComments', JSON.stringify(comments));
+
+                // Try to save to GitHub Gist
+                try {
+                    if (GITHUB_CONFIG.GIST_ID && GITHUB_CONFIG.TOKEN) {
+                        await saveCommentsToGist(comments);
+                        console.log('Comments saved to GitHub Gist');
+                    }
+                } catch (error) {
+                    console.error('Failed to save to GitHub Gist:', error);
+                }
+
+                // Sync across tabs
+                const event = new Event('storage');
+                window.dispatchEvent(event);
+            }
+
+            // Listen for storage changes to update comments in real-time
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'birthdayComments') {
+                    const commentsContainer = document.getElementById('comments-container');
+                    commentsContainer.innerHTML = '';
+
+                    const comments = JSON.parse(e.newValue || '[]');
+                    comments.forEach(comment => {
+                        commentsContainer.innerHTML += createCommentHTML(comment);
+                    });
+                }
+            });
+
+            // GitHub configuration modal
+            function createGitHubConfigModal() {
+                const modalHTML = `
+                    <div id="github-config-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+                        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+                            <h3 class="text-xl font-bold mb-4">GitHub 配置</h3>
+                            <form id="github-config-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Gist ID:</label>
+                                    <input type="text" id="gist-id" class="w-full border rounded p-2"
+                                           placeholder="输入Gist ID" value="${GITHUB_CONFIG.GIST_ID}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">GitHub Token:</label>
+                                    <input type="password" id="github-token" class="w-full border rounded p-2"
+                                           placeholder="输入GitHub Token" value="${GITHUB_CONFIG.TOKEN}">
+                                </div>
+                                <div class="text-xs text-gray-600">
+                                    <p>• 创建一个包含 <code>comments.json</code> 文件的公共Gist</p>
+                                    <p>• 获取GitHub Personal Access Token (需要gist权限)</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">保存</button>
+                                    <button type="button" onclick="closeGitHubConfig()" class="bg-gray-300 px-4 py-2 rounded">取消</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+
+                const modal = document.createElement('div');
+                modal.innerHTML = modalHTML;
+                document.body.appendChild(modal);
+
+                // Form handler
+                document.getElementById('github-config-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    GITHUB_CONFIG.GIST_ID = document.getElementById('gist-id').value.trim();
+                    GITHUB_CONFIG.TOKEN = document.getElementById('github-token').value.trim();
+                    closeGitHubConfig();
+
+                    // Reload comments from GitHub
+                    location.reload();
+                });
+            }
+
+            function openGitHubConfig() {
+                document.getElementById('github-config-modal').classList.remove('hidden');
+            }
+
+            function closeGitHubConfig() {
+                document.getElementById('github-config-modal').classList.add('hidden');
+            }
+
+            // Initialize the page
+            document.addEventListener('DOMContentLoaded', function() {
+                // Create visual effects
+                createFloatingHearts();
+
+                // Create GitHub configuration modal
+                createGitHubConfigModal();
+
+                // Initialize comments
+                let comments = [];
+                initComments().then(result => {
+                    comments = result;
+                });
+
+                // Setup form submission
+                const commentForm = document.getElementById('comment-form');
+                const nameInput = document.getElementById('name');
+                const messageInput = document.getElementById('message');
+                const submitBtn = document.getElementById('submit-btn');
+                const errorMessage = document.getElementById('error-message');
+                const thankYouMessage = document.getElementById('thank-you-message');
+                const commentsContainer = document.getElementById('comments-container');
+
+                // Improved form submission with better UI feedback
+                commentForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const name = nameInput.value.trim();
+                    const message = messageInput.value.trim();
+
+                    // Validate input
+                    if (!name || !message || message.length < 3) {
+                        errorMessage.textContent = !name ? "请输入您的姓名" :
+                                                  !message ? "请输入祝福内容" :
+                                                  "祝福内容至少需要3个字";
+                        errorMessage.classList.remove('hidden');
+
+                        // Add shake animation to form
+                        commentForm.style.animation = 'shake 0.5s ease-in-out';
+                        setTimeout(() => {
+                            commentForm.style.animation = '';
+                        }, 500);
+
+                        setTimeout(() => {
+                            errorMessage.classList.add('hidden');
+                        }, 3000);
+                        return;
+                    }
+
+                    // Clear error message and disable button temporarily
+                    errorMessage.classList.add('hidden');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>发送中...</span>';
+
+                    // Create new comment
+                    const newComment = {
+                        id: Date.now(),
+                        name: name,
+                        message: message,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    // Simulate API call delay for better UX
+                    setTimeout(() => {
+                        // Add to comments array
+                        comments.unshift(newComment);
+
+                        // Save to localStorage and sync across tabs
+                        saveAndSyncComments(comments);
+
+                        // Add to DOM immediately at the top with slide-up animation
+                        const commentElement = document.createElement('div');
+                        commentElement.className = 'comment-item';
+                        commentElement.style.opacity = '0';
+                        commentElement.style.transform = 'translateY(-20px)';
+                        commentElement.style.transition = 'all 0.4s ease';
+
+                        commentElement.innerHTML = createCommentHTML(newComment);
+                        commentsContainer.insertBefore(commentElement, commentsContainer.firstChild);
+
+                        // Animate the new comment in
+                        setTimeout(() => {
+                            commentElement.style.opacity = '1';
+                            commentElement.style.transform = 'translateY(0)';
+
+                            // Add highlight effect
+                            commentElement.style.boxShadow = '0 0 0 2px rgba(244, 63, 94, 0.3)';
+                            setTimeout(() => {
+                                commentElement.style.boxShadow = '';
+                            }, 1000);
+                        }, 10);
+
+                        // Reset form and re-enable button
+                        nameInput.value = '';
+                        messageInput.value = '';
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i><span>发送祝福</span>';
+
+                        // Show thank you message with improved animation
+                        thankYouMessage.classList.remove('hidden');
+                        thankYouMessage.style.transform = 'translate(-50%, 100%)';
+                        thankYouMessage.style.opacity = '0';
+
+                        setTimeout(() => {
+                            thankYouMessage.style.transform = 'translate(-50%, 0)';
+                            thankYouMessage.style.opacity = '1';
+                        }, 10);
+
+                        setTimeout(() => {
+                            thankYouMessage.style.transform = 'translate(-50%, 100%)';
+                            thankYouMessage.style.opacity = '0';
+                            setTimeout(() => {
+                                thankYouMessage.classList.add('hidden');
+                            }, 300);
+                        }, 3000);
+
+                    }, 800); // Simulated delay
+                });
+
+                // Celebrate button with enhanced feedback
+                document.getElementById('celebrate-btn').addEventListener('click', function() {
+                    const btn = this;
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>庆祝中...</span>';
+
+                    createConfetti();
+
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-heart mr-2"></i><span>送上祝福</span>';
+
+                        document.querySelectorAll('.confetti').forEach(confetti => {
+                            confetti.remove();
+                        });
+                    }, 5000);
+                });
+
+                // Enhanced input validation with real-time feedback
+                nameInput.addEventListener('input', function() {
+                    const isValid = this.value.trim().length > 0;
+                    if (isValid && errorMessage.classList.contains('hidden') === false) {
+                        errorMessage.classList.add('hidden');
+                    }
+
+                    // Visual feedback
+                    if (isValid) {
+                        this.style.borderColor = '#10b981';
+                        this.style.boxShadow = '0 0 0 1px #10b981';
+                    } else {
+                        this.style.borderColor = '#e5e7eb';
+                        this.style.boxShadow = '';
+                    }
+                });
+
+                messageInput.addEventListener('input', function() {
+                    const isValid = this.value.trim().length >= 3;
+                    if (isValid && errorMessage.classList.contains('hidden') === false) {
+                        errorMessage.classList.add('hidden');
+                    }
+
+                    // Visual feedback and auto-resize
+                    this.style.height = 'auto';
+                    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+
+                    if (isValid) {
+                        this.style.borderColor = '#10b981';
+                        this.style.boxShadow = '0 0 0 1px #10b981';
+                    } else {
+                        this.style.borderColor = '#e5e7eb';
+                        this.style.boxShadow = '';
+                    }
+                });
+
+                // Add shake animation to CSS
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes shake {
+                        0%, 100% { transform: translateX(0); }
+                        20%, 60% { transform: translateX(-5px); }
+                        40%, 80% { transform: translateX(5px); }
+                    }
+
+                    .textarea-auto-resize {
+                        resize: none;
+                        min-height: 48px;
+                        max-height: 120px;
+                    }
+                `;
+                document.head.appendChild(style);
+            });
+    </script>
+</body>
+</html>
